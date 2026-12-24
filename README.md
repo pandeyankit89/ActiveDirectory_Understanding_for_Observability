@@ -39,7 +39,10 @@
 ### _Notes:_
 - a Forest holds Trees, trees hold Domains, domains hold OUs, and OUs hold Users, Groups and Computers. DCs run each domain, and GPOs enforce the rules.
 - One common confusion: OUs are mainly for organising and applying GPOs, while Groups are mainly for giving permissions. Putting a user in the HR OU doesn't by itself give them access to HR files.
-
+- A forest and a tree are logical boundaries, not extra servers you install.
+- Active Directory _stores all directory objects_ (users, groups, computers, schema, and configuration) inside its own built-in database file called __ntds.dit under 'C:\Windows\NTDS\'__, powered by the Extensible Storage Engine (ESE / Jet Blue) that ships inside Windows Server. __No database license needed__ as ESE is built into the OS, so there is _no MS-SQL installation, license, or separate DB server to manage_.
+- By default, _Domain Controllers (DCs) in the same Active Directory_ site __replicate changes 15 seconds after a write__, while _DCs in different sites_ __replicate every 180 minutes (3 hours)__.
+- __FSMO (Flexible Single Master Operations, pronounced "fiz-mo") roles__ are __5 special AD jobs__ that __only one Domain Controller performs at a time__, to avoid conflicting changes. _2 are forest-wide_ (Schema Master, Domain Naming Master) and _3 are per domain_ (PDC Emulator, RID Master, Infrastructure Master).
 ---
 ### Scenarios for Trust :
 ```text
